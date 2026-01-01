@@ -1,0 +1,52 @@
+@model TravelAgencyApp.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Inscription";
+}
+
+<div class="max-w-md mx-auto py-12">
+    <div class="bg-white rounded-lg shadow-md p-8">
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-8">Créer un compte</h2>
+        
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="All" class="text-red-500 mb-4"></div>
+            
+            <div class="mb-4">
+                <label asp-for="Name" class="block text-gray-700 text-sm font-bold mb-2">Nom</label>
+                <input asp-for="Name" class="form-control w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" />
+                <span asp-validation-for="Name" class="text-red-500 text-sm"></span>
+            </div>
+            
+            <div class="mb-4">
+                <label asp-for="Email" class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                <input asp-for="Email" class="form-control w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" />
+                <span asp-validation-for="Email" class="text-red-500 text-sm"></span>
+            </div>
+            
+            <div class="mb-4">
+                <label asp-for="Password" class="block text-gray-700 text-sm font-bold mb-2">Mot de passe</label>
+                <input asp-for="Password" class="form-control w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" />
+                <span asp-validation-for="Password" class="text-red-500 text-sm"></span>
+            </div>
+            
+            <div class="mb-6">
+                <label asp-for="ConfirmPassword" class="block text-gray-700 text-sm font-bold mb-2">Confirmer le mot de passe</label>
+                <input asp-for="ConfirmPassword" class="form-control w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" />
+                <span asp-validation-for="ConfirmPassword" class="text-red-500 text-sm"></span>
+            </div>
+            
+            <div class="flex items-center justify-between">
+                <button type="submit" style="background-color:rgb(2, 50, 126); color: white; width: 100%; padding: 10px 20px;" class="w-full text-white font-bold  rounded focus:outline-none focus:shadow-outline">
+                    S'inscrire
+                </button></div>
+                <a asp-action="Login" style="text-align:center;" class="text-sm text-blue-600 hover:text-blue-800">
+                    Vous avez déjà un compte ? Se connecter
+                </a>
+            
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

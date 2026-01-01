@@ -1,0 +1,149 @@
+@model TravelAgencyApp.Models.Payment
+
+@{
+    ViewData["Title"] = "Paiement réussi";
+}
+
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div class="mb-6">
+        <a href="@Url.Action("Index", "Reservations")" class="inline-flex items-center text-blue-600 hover:text-blue-800">
+            <i class="fas fa-arrow-left mr-2"></i>
+            Retour à mes réservations
+        </a>
+    </div>
+    
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="p-6 md:p-8">
+            <div class="text-center mb-8">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-check text-green-500 text-4xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Paiement réussi !</h1>
+                <p class="text-gray-600 max-w-2xl mx-auto">Votre paiement a été traité avec succès. Vous recevrez un email de confirmation avec tous les détails.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <div class="lg:col-span-1">
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Résumé du paiement</h2>
+                        
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Confirmation #</span>
+                                <span class="font-medium">#@Model.Id</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Date de paiement</span>
+                                <span class="font-medium">@Model.PaymentDate.ToString("dd/MM/yyyy")</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Méthode de paiement</span>
+                                <span class="font-medium">@Model.PaymentMethod</span>
+                            </div>
+                            <div class="flex justify-between pt-4 border-t border-gray-200">
+                                <span class="text-lg font-bold text-gray-900">Montant payé</span>
+                                <span class="text-xl font-bold text-green-600">@Model.Amount.ToString("N2") MAD</span>
+                            </div>
+                        </div>
+                        
+                        @if (Model.PaymentMethod == "Virement bancaire" && !string.IsNullOrEmpty(Model.ProofOfTransferPath))
+                        {
+                            <div class="mt-6 pt-4 border-t border-gray-200">
+                                <div class="flex items-center text-sm text-blue-600">
+                                    <i class="fas fa-file-image mr-2"></i>
+                                    <span>Capture d'écran du virement jointe</span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                
+
+                <div class="lg:col-span-2">
+                    <div class="bg-white border border-gray-200 rounded-lg p-6">
+                        <h2 class="text-xl font-bold text-gray-900 mb-6">Détails de la réservation</h2>
+                        
+                        <div class="flex items-center mb-6">
+                            @if (!string.IsNullOrEmpty(Model.Reservation.TouristOffer.Image))
+                            {
+                                <img class="h-20 w-24 object-cover rounded-md" src="@Model.Reservation.TouristOffer.Image" alt="@Model.Reservation.TouristOffer.Title">
+                            }
+                            else
+                            {
+                                <div class="bg-gradient-to-r from-blue-400 to-blue-600 h-20 w-24 rounded-md flex items-center justify-center">
+                                    <i class="fas fa-image text-white"></i>
+                                </div>
+                            }
+                            <div class="ml-4">
+                                <h3 class="text-xl font-bold text-gray-900">@Model.Reservation.TouristOffer.Title</h3>
+                                <p class="text-gray-600 flex items-center mt-1">
+                                    <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>
+                                    @Model.Reservation.TouristOffer.Destination
+                                </p>
+                                <div class="flex items-center mt-2">
+                                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                                        Réservation #@Model.Reservation.Id
+                                    </span>
+                                    <span class="ml-2 px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                        @Model.Reservation.Status
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-calendar-alt text-blue-500 text-xl mr-3"></i>
+                                <div>
+                                    <p class="text-sm text-gray-500">Date de réservation</p>
+                                    <p class="font-medium">@Model.Reservation.ReservationDate.ToString("dd/MM/yyyy")</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-users text-blue-500 text-xl mr-3"></i>
+                                <div>
+                                    <p class="text-sm text-gray-500">Nombre de personnes</p>
+                                    <p class="font-medium">@Model.Reservation.NumberOfPeople</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                            <h3 class="font-bold text-gray-900 mb-2">Prochaines étapes</h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    <span>Vous recevrez un email de confirmation avec les détails de votre réservation</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    <span>Notre équipe vous contactera pour finaliser les détails de votre voyage</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                    <span>Vous pouvez consulter votre réservation dans la section "Mes réservations"</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a asp-action="Index" asp-controller="Reservations" class="flex-1 inline-flex items-center justify-center px-6 py-3 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition">
+                                <i class="fas fa-list mr-2"></i>
+                                Mes réservations
+                            </a>
+                            <a asp-action="DownloadReceipt" asp-route-id="@Model.Id" class="flex-1 inline-flex items-center justify-center px-6 py-3 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition">
+                                <i class="fas fa-download mr-2"></i>
+                                Télécharger le reçu (PDF)
+                            </a>
+                            <a asp-action="Details" asp-controller="Reservations" asp-route-id="@Model.ReservationId" class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition">
+                                <i class="fas fa-eye mr-2"></i>
+                                Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

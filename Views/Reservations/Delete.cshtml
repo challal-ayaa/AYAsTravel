@@ -1,0 +1,57 @@
+@model TravelAgencyApp.Models.Reservation
+
+@{
+    ViewData["Title"] = "Supprimer la réservation";
+}
+
+<div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <div class="px-4 py-6 sm:px-0">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">Supprimer la réservation</h1>
+
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="p-6">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">Êtes-vous sûr de vouloir annuler cette réservation ?</h3>
+                
+                <dl class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Titre de l'offre</dt>
+                        <dd class="mt-1 text-lg font-semibold text-gray-900">@Html.DisplayFor(model => model.TouristOffer.Title)</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Destination</dt>
+                        <dd class="mt-1 text-lg font-semibold text-gray-900">@Html.DisplayFor(model => model.TouristOffer.Destination)</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Date de réservation</dt>
+                        <dd class="mt-1 text-lg font-semibold text-gray-900">@Html.DisplayFor(model => model.ReservationDate)</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">Nombre de personnes</dt>
+                        <dd class="mt-1 text-lg font-semibold text-gray-900">@Html.DisplayFor(model => model.NumberOfPeople)</dd>
+                    </div>
+                    <div class="md:col-span-2">
+                        <dt class="text-sm font-medium text-gray-500">Statut</dt>
+                        <dd class="mt-1 text-lg font-semibold text-gray-900">
+                            <span class="px-4 inline-flex text-xs leading-5 font-semibold  
+                                @(Model.Status == "Confirmée" ? "bg-green-100 text-green-800" : 
+                                  Model.Status == "Annulée" ? "bg-red-100 text-red-800" : 
+                                  "bg-yellow-100 text-yellow-800")">
+                                @Html.DisplayFor(model => model.Status)
+                            </span>
+                        </dd>
+                    </div>
+                </dl>
+
+                <form asp-action="Delete" class="mt-6">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="flex space-x-4">
+                        <input type="submit" value="Annuler la réservation" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded cursor-pointer" />
+                        <a asp-action="Index" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded">
+                            Retour à la liste
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

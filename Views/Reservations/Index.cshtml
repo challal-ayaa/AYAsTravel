@@ -1,0 +1,143 @@
+@model IEnumerable<TravelAgencyApp.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Mes Réservations";
+}
+
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Mes Réservations</h1>
+                <p class="mt-2 text-gray-600">Gérez toutes vos réservations de voyage</p>
+            </div>
+            <div class="mt-4 md:mt-0">
+                <a href="@Url.Action("Index", "Offers")" style="background-color: rgb(225, 116, 0); color: white;" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    <i class="fas fa-plus-circle mr-2"></i>
+                    Nouvelle réservation
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="grid grid-cols-1 gap-6">
+            @foreach (var item in Model)
+            {
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+                    <div class="p-6">
+                        <div class="flex flex-col lg:flex-row">
+                            <div style="margin-right: 6rem; "class="flex-shrink-0 mb-4 lg:mb-0 mr-8">
+                                @if (!string.IsNullOrEmpty(item.TouristOffer?.Image))
+                                {
+                                    <img class="h-32 w-48 object-cover rounded-lg" src="@item.TouristOffer.Image" alt="@item.TouristOffer.Title">
+                                }
+                                else
+                                {
+                                    <div class="bg-gradient-to-r from-blue-400 to-blue-600 h-32 w-48 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-image text-white text-3xl"></i>
+                                    </div>
+                                }
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex flex-col md:flex-row md:justify-between">
+                                    <div>
+                                        <h3 class="text-xl font-bold text-gray-900">@item.TouristOffer?.Title</h3>
+                                        <p class="mt-1 text-gray-600 flex items-center">
+                                            <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>
+                                            @item.TouristOffer?.Destination
+                                        </p>
+                                    </div>
+                                    <div class="mt-2 md:mt-0">
+                                        <span class="px-3 py-1 inline-flex text-sm leading-5 font-semibold  
+                                              @(item.Status == "Confirmé" ? "bg-green-100 text-green-800" : 
+                                                item.Status == "Annulée" ? "bg-red-100 text-red-800" : 
+                                                "bg-yellow-100 text-yellow-800")">
+                                            @item.Status
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 mr-4">
+                                    <div class="flex items-center text-gray-600 mr-4">
+                                        <i class="fas fa-calendar-alt text-blue-500 mr-2"></i>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Date de réservation</p>
+                                            <p class="font-medium">@item.ReservationDate.ToString("dd/MM/yyyy")</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center text-gray-600 mr-4">
+                                        <i class="fas fa-users text-blue-500 mr-4"></i>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Nombre de personnes</p>
+                                            <p class="font-medium">@item.NumberOfPeople</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center text-gray-600 mr-2">
+                                        <i class="fas fa-money-bill-wave text-blue-500 mr-4"></i>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Prix total</p>
+                                            <p class="font-medium">@(item.TouristOffer?.Price * item.NumberOfPeople) MAD</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-6 flex flex-wrap gap-3">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                        <i class="fas fa-eye mr-2"></i>
+                                        Voir détails
+                                    </a>
+                                    
+                                    @if (item.Status == "En attente")
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                            <i class="fas fa-edit mr-2"></i>
+                                            Modifier
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                            <i class="fas fa-times-circle mr-2"></i>
+                                            Annuler
+                                        </a>
+                                    }
+                                    else if (item.Status == "Confirmée")
+                                    {
+                                        <a asp-controller="Reservations" asp-action="Payment" asp-route-id="@item.Id" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                                            <i class="fab fa-paypal mr-2"></i>
+                                            Payer avec PayPal
+                                        </a>
+                                    }
+                                    else if (item.Status == "Payé")
+                                    {
+                                        <button class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-400 cursor-not-allowed" disabled>
+                                            <i class="fas fa-check mr-2"></i>
+                                            Déjà payé
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-12">
+            <div class="inline-block p-4 bg-blue-50 rounded-full">
+                <i class="fas fa-calendar-check text-blue-500 text-4xl"></i>
+            </div>
+            <h3 class="mt-4 text-xl font-medium text-gray-900">Aucune réservation</h3>
+            <p class="mt-2 text-gray-600">
+                Vous n'avez pas encore fait de réservation.
+            </p>
+            <div class="mt-6">
+                <a asp-controller="Offers" asp-action="Index" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    <i class="fas fa-search mr-2"></i>
+                    Parcourir les offres
+                </a>
+            </div>
+        </div>
+    }
+</div>

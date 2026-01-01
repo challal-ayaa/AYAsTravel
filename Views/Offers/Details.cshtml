@@ -1,0 +1,231 @@
+@model TravelAgencyApp.Models.TouristOffer
+
+@{
+    ViewData["Title"] = Model.Title + " - TravelAgencyApp";
+}
+
+
+<div class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16" style="background-image: url('/images/image5.jpg'); background-size: cover; background-position: center; background-blend-mode: overlay; position: relative;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.61);"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">@Model.Title</h1>
+            <p class="text-xl max-w-3xl mx-auto">@Model.Destination</p>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+
+    <nav class="flex mb-8" aria-label="Breadcrumb">
+        <ol class="inline-flex items-center space-x-1 md:space-x-3">
+            <li class="inline-flex items-center">
+                <a href="@Url.Action("Index", "Home")" class="inline-flex items-center text-sm font-medium text-blue-900 hover:text-blue-600">
+                    <i class="fas fa-home mr-2"></i>Accueil
+                </a>
+            </li>
+            <li>
+                <div class="flex items-center">
+                    <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                    <a href="@Url.Action("Index", "Offers")" class="ml-1 text-sm font-medium text-blue-900 hover:text-blue-600 md:ml-2">Nos Offres</a>
+                </div>
+            </li>
+            <li aria-current="page">
+                <div class="flex items-center">
+                    <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                    <span class="ml-1 text-sm font-medium text-gray-500 md:ml-2">@Model.Title</span>
+                </div>
+            </li>
+        </ol>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <div class="lg:col-span-2">
+
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="relative pb-[56.25%]">
+                    @if (!string.IsNullOrEmpty(Model.Image))
+                    {
+                        <a href="@Url.Action("PaymentSuccessRedirect", "Offers", new { id = Model.Id })">
+                            <img src="@Model.Image" alt="@Model.Title" class="absolute inset-0 w-full h-full object-cover cursor-pointer hover:opacity-90 transition-opacity">
+                        </a>
+                    }
+                    else
+                    {
+                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-full flex items-center justify-center">
+                            <i class="fas fa-image text-gray-400 text-6xl"></i>
+                        </div>
+                    }
+                </div>
+            </div>
+            
+
+            <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Description</h2>
+                <p class="text-gray-700 whitespace-pre-line">@Model.Description</p>
+            </div>
+            
+
+            <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Programme détaillé</h2>
+                @if (!string.IsNullOrEmpty(Model.Program))
+                {
+                    
+                    <div class="space-y-4">
+                        @{
+                            var programLines = Model.Program.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                            var dayCounter = 1;
+                            
+                            for (int i = 0; i < programLines.Length; i++)
+                            {
+                                var line = programLines[i].Trim();
+                                if (!string.IsNullOrEmpty(line))
+                                {
+                                    // Check if this line is a day header (starts with "Jour" or "Day")
+                                    if (line.StartsWith("Jour", StringComparison.OrdinalIgnoreCase) || line.StartsWith("Day", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <div class="flex">
+                                            <div class="flex-shrink-0 mr-4">
+                                                <div class="bg-blue-900 text-white rounded-full w-8 h-8 flex items-center justify-center">@dayCounter</div>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-bold text-gray-900">@line</h3>
+                                                @{
+                                                    // Collect activities for this day
+                                                    var activities = new List<string>();
+                                                    i++; // Move to next line
+                                                    
+                                                    while (i < programLines.Length && !programLines[i].Trim().StartsWith("Jour", StringComparison.OrdinalIgnoreCase) && !programLines[i].Trim().StartsWith("Day", StringComparison.OrdinalIgnoreCase))
+                                                    {
+                                                        var activityLine = programLines[i].Trim();
+                                                        if (!string.IsNullOrEmpty(activityLine) && activityLine != "-" && activityLine != "—" && activityLine != "–")
+                                                        {
+                                                            activities.Add(activityLine);
+                                                        }
+                                                        i++;
+                                                    }
+                                                    i--; // Step back because the for loop will increment
+                                                    
+                                                    // Display activities
+                                                    if (activities.Any())
+                                                    {
+                                                        <ul class="mt-2 space-y-1">
+                                                            @foreach (var activity in activities)
+                                                            {
+                                                                <li class="flex items-start">
+                                                                    <i class="fas fa-circle text-blue-500 text-xs mt-2 mr-2"></i>
+                                                                    <span class="text-gray-600">@activity</span>
+                                                                </li>
+                                                            }
+                                                        </ul>
+                                                    }
+                                                }
+                                            </div>
+                                        </div>
+                                        dayCounter++;
+                                    }
+                                }
+                            }
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-gray-600">Aucun programme détaillé disponible pour cette offre.</p>
+                }
+            </div>
+        </div>
+        
+
+        <div>
+            <div class="bg-white rounded-lg shadow-md p-6 sticky top-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Réserver cette offre</h2>
+                
+                <div class="border-b border-gray-200 pb-4 mb-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-600">Prix par personne</span>
+                        <span class="text-xl font-bold text-blue-900">@Model.Price.ToString("N2") MAD</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Durée</span>
+                        <span class="font-medium">@((Model.EndDate - Model.StartDate).Days + 1) jours</span>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h3 class="font-bold text-gray-900 mb-2">Dates disponibles</h3>
+                    <div class="flex items-center text-gray-600">
+                        <i class="fas fa-calendar-alt mr-2"></i>
+                        <span>@Model.StartDate.ToString("dd/MM/yyyy") - @Model.EndDate.ToString("dd/MM/yyyy")</span>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h3 class="font-bold text-gray-900 mb-2">Inclus dans le prix</h3>
+                    <ul class="space-y-1 text-sm text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Hébergement en chambre double</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Petit-déjeuner inclus</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Transferts selon le programme</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Visites guidées mentionnées</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="flex flex-col space-y-3">
+                    @{
+                        var userId = Context.Session.GetInt32("UserId");
+                        if (userId.HasValue)
+                        {
+                            if (Context.Session.GetString("UserRole") == "Admin")
+                            {
+                                <a asp-action="Edit" asp-route-id="@Model.Id" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-4 rounded text-center transition duration-300">
+                                    <i class="fas fa-edit mr-2"></i>Modifier l'offre
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@Model.Id" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-4 rounded text-center transition duration-300">
+                                    <i class="fas fa-trash mr-2"></i>Supprimer l'offre
+                                </a>
+                            }
+                            else
+                            {
+                                <a asp-controller="Reservations" asp-action="Create" asp-route-offerId="@Model.Id" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded text-center transition duration-300">
+                                    <i class="fas fa-calendar-check mr-2"></i>Réserver maintenant
+                                </a>
+                            }
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded text-center transition duration-300">
+                                <i class="fas fa-sign-in-alt mr-2"></i>Connectez-vous pour réserver
+                            </a>
+                        }
+                    }
+                    <a href="@Url.Action("Index", "Offers")" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded text-center transition duration-300">
+                        <i class="fas fa-arrow-left mr-2"></i>Retour aux offres
+                    </a>
+                </div>
+            </div>
+            
+
+            <div class="bg-blue-50 rounded-lg shadow-md p-6 mt-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-3">Besoin d'aide ?</h3>
+                <p class="text-gray-600 mb-4">Notre équipe est disponible 24/7 pour répondre à vos questions.</p>
+                <div class="flex items-center text-blue-900">
+                    <i class="fas fa-phone-alt mr-2"></i>
+                    <span>+212 7 78 31 25 94</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

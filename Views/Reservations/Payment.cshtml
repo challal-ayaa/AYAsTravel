@@ -1,0 +1,196 @@
+@model TravelAgencyApp.Models.Payment
+
+@{
+    ViewData["Title"] = "Paiement de la réservation";
+}
+
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div class="mb-6">
+        <a href="@Url.Action("Index", "Reservations")" class="inline-flex items-center text-blue-600 hover:text-blue-800">
+            <i class="fas fa-arrow-left mr-2"></i>
+            Retour à mes réservations
+        </a>
+    </div>
+    
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="p-6 md:p-8">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">Paiement de votre réservation</h1>
+                <p class="mt-2 text-gray-600">Sécurisez votre voyage avec un paiement en toute confiance</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1">
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h2 class="text-lg font-bold text-gray-900 mb-4">Résumé de la commande</h2>
+                        
+                        <div class="flex items-center mb-4">
+                            @if (!string.IsNullOrEmpty(ViewBag.Reservation.TouristOffer.Image))
+                            {
+                                <img class="h-16 w-20 object-cover rounded-md" src="@ViewBag.Reservation.TouristOffer.Image" alt="@ViewBag.Reservation.TouristOffer.Title">
+                            }
+                            else
+                            {
+                                <div class="bg-gradient-to-r from-blue-400 to-blue-600 h-16 w-20 rounded-md flex items-center justify-center">
+                                    <i class="fas fa-image text-white"></i>
+                                </div>
+                            }</div>
+                            <div class="ml-4">
+                                <h3 class="font-medium text-gray-900">@ViewBag.Reservation.TouristOffer.Title</h3>
+                                <p class="text-sm text-gray-500">@ViewBag.Reservation.TouristOffer.Destination</p>
+                            </div>
+                        
+                        
+                        <div class="space-y-3 mt-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Nombre de personnes</span>
+                                <span class="font-medium">@ViewBag.Reservation.NumberOfPeople</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Prix unitaire</span>
+                                <span class="font-medium">@ViewBag.Reservation.TouristOffer.Price.ToString("N2") MAD</span>
+                            </div>
+                            <div class="flex justify-between pt-3 border-t border-gray-200">
+                                <span class="text-lg font-bold text-gray-900">Montant total</span>
+                                <span class="text-xl font-bold text-blue-600">@((ViewBag.Reservation.TouristOffer.Price * ViewBag.Reservation.NumberOfPeople).ToString("N2")) MAD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <div class="bg-white border border-gray-200 rounded-lg p-6">
+                        <h2 class="text-xl font-bold text-gray-900 mb-6">Méthode de paiement</h2>
+                        
+                        <form id="paymentForm" asp-action="Payment" method="post" enctype="multipart/form-data">
+                            <div asp-validation-summary="ModelOnly" class="text-red-500 mb-4"></div>
+                            <input type="hidden" asp-for="ReservationId" />
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                                <div class="border-2 border-blue-500 rounded-lg p-4 cursor-pointer payment-method bg-blue-50" data-method="Virement bancaire">
+                                    <div class="flex items-center">
+                                        <input type="radio" id="bank" name="PaymentMethod" value="Virement bancaire" class="mr-3 h-5 w-5 text-blue-600" checked>
+                                        <label for="bank" class="cursor-pointer flex items-center">
+                                            <i class="fas fa-university text-blue-500 text-xl mr-3"></i>
+                                            <span class="font-medium">Virement bancaire</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="border border-gray-300 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition-colors duration-200 payment-method" data-method="Espèces">
+                                    <div class="flex items-center">
+                                        <input type="radio" id="cash" name="PaymentMethod" value="Espèces" class="mr-3 h-5 w-5 text-blue-600">
+                                        <label for="cash" class="cursor-pointer flex items-center">
+                                            <i class="fas fa-money-bill-wave text-blue-500 text-xl mr-3"></i>
+                                            <span class="font-medium">Paiement sur place</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+
+                            <div id="bank-transfer-section" class="mb-8">
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                                    <div class="flex items-center mb-4">
+                                        <i class="fas fa-university text-blue-500 text-2xl mr-3"></i>
+                                        <h3 class="text-lg font-bold text-gray-900">Coordonnées bancaires pour le virement</h3>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                        <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                            <h4 class="font-bold text-gray-900 mb-2">Banque</h4>
+                                            <p class="text-gray-700">Banque Populaire</p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                            <h4 class="font-bold text-gray-900 mb-2">IBAN</h4>
+                                            <p class="text-gray-700">MA00 1234 5678 9012 3456 7890</p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                            <h4 class="font-bold text-gray-900 mb-2">BIC/SWIFT</h4>
+                                            <p class="text-gray-700">BPMA MAROC</p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                            <h4 class="font-bold text-gray-900 mb-2">Titulaire du compte</h4>
+                                            <p class="text-gray-700">Agence de Voyages AYA's Travel</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Joindre une capture d'écran du virement</label>
+                                        <input type="file" name="ProofOfTransfer" id="proofOfTransfer" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" accept="image/*,.pdf">
+                                        <p class="mt-1 text-sm text-gray-500">Formats acceptés : JPG, PNG, PDF (max 5MB)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+
+                            <div id="cash-payment-section" class="mb-8 hidden">
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                                    <div class="flex items-center mb-4">
+                                        <i class="fas fa-money-bill-wave text-blue-500 text-2xl mr-3"></i>
+                                        <h3 class="text-lg font-bold text-gray-900">Paiement sur place</h3>
+                                    </div>
+                                    <p class="text-gray-600">Vous paierez en espèces lors de votre arrivée. Aucun document supplémentaire n'est requis.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <button type="submit" id="submitPaymentBtn" style="background-color:rgb(255, 125, 4);" class="text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 transform hover:scale-105">
+                                    <i class="fas fa-lock mr-2"></i>
+                                    Confirmer le paiement
+                                </button>
+                                <a asp-action="Confirm" asp-route-id="@Model.ReservationId" class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition">
+                                    <i class="fas fa-arrow-left mr-2"></i>
+                                    Retour
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Gérer l'affichage des détails selon la méthode de paiement
+        document.querySelectorAll('input[name="PaymentMethod"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'Virement bancaire') {
+                    document.getElementById('bank-transfer-section').classList.remove('hidden');
+                    document.getElementById('cash-payment-section').classList.add('hidden');
+                } else if (this.value === 'Espèces') {
+                    document.getElementById('bank-transfer-section').classList.add('hidden');
+                    document.getElementById('cash-payment-section').classList.remove('hidden');
+                }
+            });
+        });
+        
+        // Ajouter une classe active à la méthode de paiement sélectionnée
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                document.querySelectorAll('.payment-method').forEach(m => {
+                    m.classList.remove('border-blue-500', 'bg-blue-50');
+                    m.classList.add('border-gray-300');
+                });
+                this.classList.remove('border-gray-300');
+                this.classList.add('border-blue-500', 'bg-blue-50');
+                
+                // Sélectionner le radio button correspondant
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.checked = true;
+                    radio.dispatchEvent(new Event('change'));
+                }
+            });
+        });
+        
+        // Gérer la soumission du formulaire
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            // Désactiver le bouton de soumission pour éviter les doubles clics
+            const submitBtn = document.getElementById('submitPaymentBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Traitement...';
+        });
+    </script>
+}

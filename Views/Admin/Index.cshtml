@@ -1,0 +1,310 @@
+@model TravelAgencyApp.Models.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Tableau de bord administrateur";
+}
+
+<div class="max-w-7xl mx-auto  sm:px-6 lg:px-8">
+    <div class="px-4  sm:px-0">
+        
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+            
+            <a href="@Url.Action("Users", "Admin")" class="block">
+                <div class="bg-white h-full overflow-hidden shadow-lg rounded-xl transform transition duration-300 hover:scale-105">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Utilisateurs</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-1">@Model.TotalUsers</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm @(Model.UsersGrowthPercentage >= 0 ? "text-green-600" : "text-red-600")">
+                                <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    @if (Model.UsersGrowthPercentage >= 0)
+                                    {
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                                    }
+                                    else
+                                    {
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                    }
+                                </svg>
+                                <span>@Math.Abs(Model.UsersGrowthPercentage)% par rapport au mois dernier</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            
+            <a href="@Url.Action("Offers", "Admin")" class="block">
+                <div class="bg-white h-full overflow-hidden shadow-lg rounded-xl transform transition duration-300 hover:scale-105">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Offres Actives</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-1">@Model.TotalOffers</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <svg class="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm @(Model.OffersGrowthPercentage >= 0 ? "text-green-600" : "text-red-600")">
+                                <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    @if (Model.OffersGrowthPercentage >= 0)
+                                    {
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                                    }
+                                    else
+                                    {
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                    }
+                                </svg>
+                                <span>@Math.Abs(Model.OffersGrowthPercentage)% par rapport au mois dernier</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            
+            <a href="@Url.Action("Reservations", "Admin")" class="block">
+                <div class="bg-white overflow-hidden shadow-lg rounded-xl transform transition duration-300 hover:scale-105">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Réservations</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-1">@Model.TotalReservations</p>
+                            </div>
+                            <div class="bg-yellow-100 p-3 rounded-full mb-5">
+                                <svg class="h-8 w-8 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm @(Model.ReservationsGrowthPercentage >= 0 ? "text-green-600" : "text-red-600")">
+                                <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    @if (Model.ReservationsGrowthPercentage >= 0)
+                                    {
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                                    }
+                                    else
+                                    {
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                    }
+                                </svg>
+                                <span>@Math.Abs(Model.ReservationsGrowthPercentage)% par rapport au mois dernier</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            
+            <a href="@Url.Action("Reservations", "Admin")" class="block">
+                <div class="bg-white overflow-hidden shadow-lg rounded-xl transform transition duration-300 hover:scale-105">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Réservations en attente</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-1">@Model.PendingReservations</p>
+                            </div>
+                            <div class="bg-red-100 p-3 rounded-full mb-5">
+                                <svg class="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm @(Model.PendingReservationsGrowthPercentage >= 0 ? "text-green-600" : "text-red-600")">
+                                <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    @if (Model.PendingReservationsGrowthPercentage >= 0)
+                                    {
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                                    }
+                                    else
+                                    {
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                    }
+                                </svg>
+                                <span>@Math.Abs(Model.PendingReservationsGrowthPercentage)% par rapport au mois dernier</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            
+            <div class="lg:col-span-2 bg-white shadow-lg rounded-xl p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-lg font-semibold text-gray-900">Aperçu des revenus</h2>
+                    <div class="flex space-x-2">
+                        <button class="text-xs px-3 py-1 bg-blue-100 text-blue-600 rounded">Mensuel</button>
+                    </div>
+                </div>
+                <div class="h-64 flex items-end justify-between px-4 pb-6 bg-gray-50 rounded-lg">
+                    @if (Model.RevenueData != null && Model.RevenueData.Any())
+                    {
+                        
+                        <div class="w-full h-full flex items-end justify-between">
+                            @foreach (var dataPoint in Model.RevenueData)
+                            {
+                                <div class="flex flex-col items-center flex-1 mx-1">
+                                    <div class="flex flex-col items-center justify-end h-48 w-full">
+                                        <div class="w-3/4 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t-md" 
+                                             style="height: @(Model.MaxRevenue > 0 ? (double)(dataPoint.Revenue / Model.MaxRevenue) * 100 : 0)%;"></div>
+                                    </div>
+                                    <div class="mt-2 text-xs text-gray-600 text-center">@dataPoint.Period</div>
+                                    <div class="text-xs font-medium text-gray-900">@dataPoint.Revenue</div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="w-full h-full flex items-center justify-center">
+                            <div class="text-center">
+                                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
+                                <p class="mt-2 text-sm text-gray-500">Aucune donnée de revenus disponible</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            
+            <div class="bg-white shadow-lg rounded-xl p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-lg font-semibold text-gray-900">Activité récente</h2>
+                    <a href="@Url.Action("Users", "Admin")" class="text-sm font-medium text-blue-600 hover:text-blue-800">
+                        Voir tout
+                    </a>
+                </div>
+                <div class="space-y-4">
+                    @if (Model.RecentActivities != null && Model.RecentActivities.Any())
+                    {
+                        @foreach (var activity in Model.RecentActivities)
+                        {
+                            <div class="flex items-start">
+                                <div class="@(activity.ColorClass) p-2 ">
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="@activity.IconClass" />
+                                    </svg>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-900">@activity.Title</p>
+                                    <p class="text-xs text-gray-500">@activity.Description</p>
+                                    <p class="text-xs text-gray-400 mt-1">@activity.TimeAgo</p>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
+                            <h3 class="mt-2 text-sm font-medium text-gray-900">Aucune activité</h3>
+                            <p class="mt-1 text-sm text-gray-500">Commencez par créer un nouvel utilisateur ou une nouvelle offre.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+
+        <div class="bg-white shadow-lg rounded-xl overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-200">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-gray-900">Réservations récentes</h3>
+                    <a href="@Url.Action("Reservations", "Admin")" class="text-sm font-medium text-blue-600 hover:text-blue-800">
+                        Voir tout
+                    </a>
+                </div>
+            </div>
+            @if (Model.RecentReservations != null && Model.RecentReservations.Any())
+            {
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Client</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Offre</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Personnes</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @foreach (var item in Model.RecentReservations)
+                            {
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-8 w-8">
+                                                @if (!string.IsNullOrEmpty(item.ClientPhoto))
+                                                {
+                                                    <img class="h-8 w-8 rounded-full object-cover" src="@item.ClientPhoto" alt="@item.ClientName">
+                                                }
+                                                else
+                                                {
+                                                    <img class="h-8 w-8 rounded-full object-cover" src="~/images/profiles/image.png" alt="Photo par défaut">
+                                                }
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">@item.ClientName</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900">@item.OfferTitle</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        @item.NumberOfPeople
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        @item.ReservationDate.ToString("dd/MM/yyyy")
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold  
+                                              @(item.Status == "Confirmée" ? "bg-green-100 text-green-800" : 
+                                                item.Status == "Annulée" ? "bg-red-100 text-red-800" : 
+                                                "bg-yellow-100 text-yellow-800")">
+                                            @item.Status
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="px-6 py-12 text-center">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    <h3 class="mt-2 text-sm font-medium text-gray-900">Aucune réservation</h3>
+                    <p class="mt-1 text-sm text-gray-500">Commencez par créer une nouvelle réservation.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

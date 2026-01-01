@@ -1,0 +1,135 @@
+@model IEnumerable<TravelAgencyApp.Models.User>
+
+@{
+    ViewData["Title"] = "Gérer les utilisateurs";
+}
+
+<div class="max-w-7xl mx-auto  sm:px-6 lg:px-8">
+    <div class="px-4  sm:px-0">
+        <div class="flex justify-between items-center">
+            <div></div>
+            <div class="text-sm text-gray-500">
+                Total Utilisateurs: @Model.Count()
+            </div>
+        </div>
+
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="mb-6 p-4 bg-green-50 border border-green-200 text-green-700 rounded-lg">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+
+        <div class="mb-6">
+            <a href="@Url.Action("AddAdmin", "Admin")" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-900 hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                <i class="fas fa-user-shield mr-2"></i>
+                Ajouter un compte administrateur
+            </a>
+        </div>
+
+
+        <div class="bg-white shadow-lg rounded-xl overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">Tous les utilisateurs</h3>
+            </div>
+            @if (Model != null && Model.Any())
+            {
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Utilisateur</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Rôle</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date d'inscription</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @foreach (var item in Model)
+                            {
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-8 w-8">
+                                                @if (!string.IsNullOrEmpty(item.ProfilePicture))
+                                                {
+                                                    <img class="h-8 w-8 rounded-full" src="@item.ProfilePicture" alt="@item.Name">
+                                                }
+                                                else
+                                                {
+                                                    <img class="h-8 w-8 rounded-full" src="/images/profiles/image.png" alt="@item.Name">
+                                                }
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900">@item.Name</div>
+                                                <div class="text-sm text-gray-500">@item.Email</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            @if (item.Role == "Admin")
+                                            {
+                                                <span class="ml-2 inline-flex items-center px-2.5 py-0.5 text-xs font-medium bg-purple-100 text-purple-800">
+                                                    Administrateur
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="ml-2 inline-flex items-center px-2.5 py-0.5 text-xs font-medium bg-blue-100 text-blue-800">
+                                                    Utilisateur
+                                                </span>
+                                            }
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        @item.CreatedAt.ToString("dd/MM/yyyy")
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="ml-2 flex-shrink-0 flex">
+                                            <p class="px-2 inline-flex text-xs leading-5 font-semibold  
+                                               @(item.IsActive ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800")">
+                                                @(item.IsActive ? "Actif" : "Inactif")
+                                            </p>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <div class="flex space-x-2">
+                                            @if (item.Role != "Admin")
+                                            {
+                                                <a asp-action="ToggleUserStatus" asp-route-id="@item.Id" 
+                                                   class="@(item.IsActive ? "text-red-600 hover:text-red-900" : "text-green-600 hover:text-green-900")">
+                                                    @(item.IsActive ? "Désactiver" : "Activer")
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="px-6 py-12 text-center">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                    <h3 class="mt-2 text-sm font-medium text-gray-900">Aucun utilisateur</h3>
+                    <p class="mt-1 text-sm text-gray-500">Commencez par créer un nouvel utilisateur.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

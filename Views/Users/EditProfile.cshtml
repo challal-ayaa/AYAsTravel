@@ -1,0 +1,135 @@
+@model TravelAgencyApp.Models.EditProfileViewModel
+
+@{
+    ViewData["Title"] = "Modifier mon Profil";
+}
+
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+        <nav class="flex mb-6" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="@Url.Action("Index", "Home")" class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-600">
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+                        </svg>
+                        Accueil
+                    </a>
+                </li>
+                <li>
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <a href="@Url.Action("Profile", "Users")" class="ml-1 text-sm font-medium text-gray-700 hover:text-blue-600 md:ml-2">Profil</a>
+                    </div>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="ml-1 text-sm font-medium text-gray-500 md:ml-2">Modifier</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+
+        <div class="bg-white shadow-xl rounded-2xl overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-5">
+                <h1 class="text-xl font-bold text-black">Modifier mon Profil</h1>
+            </div>
+            
+            <div class="p-6">
+                <form asp-action="EditProfile" method="post" class="space-y-6" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="rounded-lg bg-red-50 p-4 mb-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-sm font-medium text-red-800">Il y a des erreurs dans le formulaire</h3>
+                                <div class="mt-2 text-sm text-red-700">
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <span asp-validation-summary="All" class="text-red-600"></span>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label asp-for="Name" class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
+                            <input asp-for="Name" class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-3 pr-12 py-3 sm:text-sm border-gray-300 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all" placeholder="Votre nom complet" />
+                            <span asp-validation-for="Name" class="text-red-600 text-sm mt-1 block"></span>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label asp-for="Email" class="block text-sm font-medium text-gray-700 mb-1">Adresse email</label>
+                            <input asp-for="Email" type="email" class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-3 pr-12 py-3 sm:text-sm border-gray-300 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all" placeholder="votre@email.com" />
+                            <span asp-validation-for="Email" class="text-red-600 text-sm mt-1 block"></span>
+                        </div>
+                        
+                        <div class="md:col-span-2">
+                            <label asp-for="ProfilePicture" class="block text-sm font-medium text-gray-700 mb-1">Photo de profil</label>
+                            <div class="mt-1 flex items-center">
+                                <input asp-for="ProfilePicture" type="file" class="focus:ring-blue-500 focus:border-blue-500 block w-full py-2 px-3 sm:text-sm border-gray-300 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all" accept="image/*" />
+                            </div>
+                            <p class="mt-1 text-xs text-gray-500">Formats autorisés : JPG, JPEG, PNG, GIF. Taille maximale : 2 Mo.</p>
+                            <span asp-validation-for="ProfilePicture" class="text-red-600 text-sm mt-1 block"></span>
+                        </div>
+                        
+                        <div>
+                            <label asp-for="NewPassword" class="block text-sm font-medium text-gray-700 mb-1">Nouveau mot de passe</label>
+                            <input asp-for="NewPassword" type="password" class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-3 pr-12 py-3 sm:text-sm border-gray-300 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all" placeholder="••••••••" />
+                            <span asp-validation-for="NewPassword" class="text-red-600 text-sm mt-1 block"></span>
+                            <p class="mt-1 text-xs text-gray-500">Laissez vide si vous ne souhaitez pas changer de mot de passe</p>
+                        </div>
+                        
+                        <div>
+                            <label asp-for="ConfirmPassword" class="block text-sm font-medium text-gray-700 mb-1">Confirmer le mot de passe</label>
+                            <input asp-for="ConfirmPassword" type="password" class="focus:ring-blue-500 focus:border-blue-500 block w-full pl-3 pr-12 py-3 sm:text-sm border-gray-300 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all" placeholder="••••••••" />
+                            <span asp-validation-for="ConfirmPassword" class="text-red-600 text-sm mt-1 block"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row justify-end space-y-3 sm:space-y-0 sm:space-x-3">
+                        <a href="@Url.Action("Profile", "Users")" class="w-full sm:w-auto inline-flex justify-center items-center px-2 py-1 border border-gray-300 text-sm font-medium rounded-lg shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all">
+                            <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                            </svg>
+                            Annuler
+                        </a>
+                        <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center px-4 py-3 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-blue-900 hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all">
+                            <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                            </svg>
+                            Enregistrer les modifications
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Preview image before upload
+        document.getElementById('ProfilePicture').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // You could add image preview functionality here if needed
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+}

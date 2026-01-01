@@ -1,0 +1,614 @@
+﻿@model IEnumerable<TravelAgencyApp.Models.TouristOffer>
+
+@{
+    ViewData["Title"] = "Travel Agency - Voyages sur mesure au Maroc et à l'international";
+}
+
+
+<div class="relative hero-bg">
+    <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 animate-fade-in-down">Découvrez le Maroc Autrement</h1>
+            <p class="text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto animate-fade-in-up">Des séjours sur mesure pour des souvenirs inoubliables</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in">
+                <a href="@Url.Action("Index", "Offers")" class="btn-primar">
+                    Découvrir nos offres
+                </a>
+                <a href="#contact" class="btn-secondary">
+                    Contactez-nous
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="search-container -mt-12 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 py-6">
+        <form class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-white p-6 rounded-lg">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Destination</label>
+                <select class="w-full px-3 py-2 border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-select rounded-md">
+                    <option>Toutes les destinations</option>
+                    <option>Marrakech</option>
+                    <option>Fès</option>
+                    <option>Casablanca</option>
+                    <option>Essaouira</option>
+                    <option>Chefchaouen</option>
+                    <option>Agadir</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Durée du séjour</label>
+                <select class="w-full px-3 py-2 border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-select rounded-md">
+                    <option>Toute durée</option>
+                    <option>3 jours</option>
+                    <option>5 jours</option>
+                    <option>7 jours</option>
+                    <option>10 jours</option>
+                    <option>14 jours</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Budget</label>
+                <select class="w-full px-3 py-2 border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 form-select rounded-md">
+                    <option>Tous les budgets</option>
+                    <option>Moins de 500€</option>
+                    <option>500€ - 1000€</option>
+                    <option>1000€ - 2000€</option>
+                    <option>2000€ - 3000€</option>
+                    <option>Plus de 3000€</option>
+                </select>
+            </div>
+            <div class="flex items-end">
+                <button type="submit" class="btn-search w-full">
+                    <i class="fas fa-search mr-2"></i>Rechercher
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<br/>
+
+<div class="max-w-7xl mx-auto py-24 px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+        <h5 class="text-3xl md:text-3xl font-bold text-gray-900 mb-4">Nos Offres Populaires</h5>
+        <p class="text-gray-600 max-w-xl mx-auto text-lg">Découvrez nos séjours les plus demandés par nos clients</p>
+    </div>
+    
+    @if (Model != null && Model.Any())
+    {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach (var offer in Model.Take(6))
+            {
+                <div class="offer-card transition duration-300 hover:shadow-xl offer-item bg-white rounded-xl overflow-hidden">
+                    <div class="h-60 bg-gray-200 relative">
+                        @if (!string.IsNullOrEmpty(offer.Image))
+                        {
+                            <img src="@offer.Image" alt="@offer.Title" class="w-full h-full object-cover">
+                        }
+                        else
+                        {
+                            <div class="bg-gradient-to-r from-blue-400 to-blue-600 w-full h-full flex items-center justify-center">
+                                <i class="fas fa-image text-white text-4xl"></i>
+                            </div>
+                        }
+                        @if (offer.CreatedAt > DateTime.Now.AddDays(-7))
+                        {
+                            <div class="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                                Nouveau
+                            </div>
+                        }
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">@offer.Title</h3>
+                        <p class="text-gray-600 mb-3 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-blue-900"></i>
+                            @offer.Destination
+                        </p>
+                        <p class="text-gray-700 mb-4">@offer.Description.Substring(0, Math.Min(100, offer.Description.Length))@(offer.Description.Length > 100 ? "..." : "")</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold price-tag">@offer.Price.ToString("N2") MAD</span>
+                            <a href="@Url.Action("Details", "Offers", new { id = offer.Id })" class="btn-details">
+                                Détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-12">
+            <p class="text-xl text-gray-600">Aucune offre disponible pour le moment. Veuillez revenir plus tard.</p>
+        </div>
+    }
+    
+    <div class="text-center mt-12">
+        <a href="@Url.Action("Index", "Offers")" class="btn-outline">
+            Voir toutes nos offres
+            <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+    </div>
+</div>
+
+
+<div class="bg-gradient-to-r from-blue-50 to-indigo-50 py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-3xl font-bold text-gray-900 mb-4">Pourquoi Voyager avec Nous ?</h2>
+            <p class="text-gray-600 max-w-xl mx-auto text-lg">Nous mettons tout en œuvre pour rendre votre voyage inoubliable</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center bg-white p-8 shadow-lg feature-card rounded-xl transition duration-300 hover:shadow-xl">
+                <div class="feature-icon mx-auto mb-6">
+                    <i class="fas fa-euro-sign text-blue-900 text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Des offres exclusives</h3>
+                <p class="text-gray-600">Profitez de tarifs négociés et de promotions uniques que vous ne trouverez nulle part ailleurs.</p>
+            </div>
+            
+            <div class="text-center bg-white p-8 shadow-lg feature-card rounded-xl transition duration-300 hover:shadow-xl">
+                <div class="feature-icon mx-auto mb-6">
+                    <i class="fas fa-user-friends text-blue-900 text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Guides locaux experts</h3>
+                <p class="text-gray-600">Nos guides locaux passionnés vous feront découvrir le Maroc comme vous ne l'avez jamais vu.</p>
+            </div>
+            
+            <div class="text-center bg-white p-8 shadow-lg feature-card rounded-xl transition duration-300 hover:shadow-xl">
+                <div class="feature-icon mx-auto mb-6">
+                    <i class="fas fa-headset text-blue-900 text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Service Client 24/7</h3>
+                <p class="text-gray-600">Notre équipe est disponible à tout moment pour répondre à vos questions et vous assister.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="max-w-7xl mx-auto py-24 px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Ce que disent nos clients</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">Découvrez les avis de nos voyageurs satisfaits</p>
+    </div>
+    
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl shadow-lg p-6">
+            <div class="comments-container custom-scrollbar" id="commentsList">
+
+            </div>
+        </div>
+        
+
+        <div class="text-center mt-6">
+            @{
+                var userId = ViewBag.UserId;
+                if (userId != null)
+                {
+                    <button id="openCommentModal" class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center">
+                        <i class="fas fa-plus-circle mr-2"></i>Ajouter un commentaire
+                    </button>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Account")" class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Connectez-vous pour commenter
+                    </a>
+                }
+            }
+        </div>
+        
+
+    </div>
+</div>
+
+
+<div id="commentModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Ajouter un commentaire</h3>
+            <button id="closeCommentModal" class="close-button">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <form id="commentForm">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label for="commentContent">Votre commentaire</label>
+                <textarea id="commentContent" rows="4" placeholder="Partagez votre avis sur nos services..." required></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" id="cancelComment" class="btn-cancel">
+                    Annuler
+                </button>
+                <button type="submit" class="btn-submit">
+                    Publier
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const commentsList = document.getElementById('commentsList');
+        const commentModal = document.getElementById('commentModal');
+        const openCommentModal = document.getElementById('openCommentModal');
+        const closeCommentModal = document.getElementById('closeCommentModal');
+        const cancelComment = document.getElementById('cancelComment');
+        const commentForm = document.getElementById('commentForm');
+        const commentContent = document.getElementById('commentContent');
+        
+        if (openCommentModal) {
+            openCommentModal.addEventListener('click', function() {
+                commentModal.classList.add('show');
+            });
+        }
+        function closeModal() {
+            commentModal.classList.remove('show');
+            if (commentForm) {
+                commentForm.reset();
+            }
+        }
+        if (closeCommentModal) {
+            closeCommentModal.addEventListener('click', closeModal);
+        }
+        if (cancelComment) {
+            cancelComment.addEventListener('click', closeModal);
+        }
+        commentModal.addEventListener('click', function(e) {
+            if (e.target === commentModal) {
+                closeModal();
+            }
+        });
+        if (commentForm) {
+            commentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const content = commentContent.value.trim();
+                
+                if (content) {
+                    fetch('/Home/AddComment', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                        },
+                        body: JSON.stringify({ Content: content })
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            showSuccessMessage('Votre commentaire a été ajouté avec succès. Nous allons gérer votre demande d\'ajout de commentaire.');
+                            closeModal();
+                            loadComments();
+                        } else {
+                            alert('Erreur lors de l\'ajout du commentaire. Veuillez réessayer.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Erreur lors de l\'ajout du commentaire. Veuillez réessayer.');
+                    });
+                }
+            });
+        }
+        
+        function showSuccessMessage(message) {
+            const successMessage = document.createElement('div');
+            successMessage.id = 'successMessage';
+            successMessage.className = 'success-message';
+            successMessage.textContent = message;
+            
+            document.body.appendChild(successMessage);
+            setTimeout(() => {
+                successMessage.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out';
+                successMessage.style.opacity = '1';
+                successMessage.style.transform = 'translateX(0)';
+            }, 10);
+                        setTimeout(function() {
+                successMessage.style.opacity = '0';
+                successMessage.style.transform = 'translateX(100%)';
+                
+                setTimeout(() => {
+                    if (successMessage.parentNode) {                        successMessage.parentNode.removeChild(successMessage);
+                    }
+                }, 300);
+            }, 5000);
+        }
+        
+        function loadComments() {
+            fetch('/api/Comments')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        let commentsHtml = '';
+                        data.forEach(comment => {
+                            const profileImage = comment.profilePicture ? 
+                                `<img src="${comment.profilePicture}" alt="Profile" class="w-6 h-6 rounded-full object-cover mr-4">` :
+                                `<img src="/images/profiles/image.png" alt="Profile" class="w-6 h-6 rounded-full object-cover mr-4">`;
+                            
+                            commentsHtml += `
+                                <div class="p-3 border border-gray-200 rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow duration-300 mb-3">
+                                    <div class="flex items-start justify-between mb-2">
+                                        <div class="flex items-center">
+                                            ${profileImage}
+                                            <div>
+                                                <h4 class="font-bold text-gray-900">${comment.authorName}</h4>
+                                            </div>
+                                        </div>
+                                        <span class="text-gray-400 text-sm bg-gray-100 px-2 py-1 rounded-full">${new Date(comment.createdAt).toLocaleDateString('fr-FR')}</span>
+                                    </div>
+                                    <p class="text-gray-700">${comment.content}</p>
+                                </div>
+                            `;
+                        });
+                        commentsList.innerHTML = commentsHtml;
+                    } else {
+                        let sampleComments = '';
+                        for (let i = 1; i <= 15; i++) {
+                            sampleComments += `
+                                <div class="p-3 border border-gray-200 rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow duration-300 mb-3">
+                                    <div class="flex items-start justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <img src="/images/profiles/image.png" alt="Profile" class="w-8 h-8 rounded-full object-cover mr-3">
+                                            <div>
+                                                <h4 class="font-bold text-gray-900">Utilisateur ${i}</h4>
+                                            </div>
+                                        </div>
+                                        <span class="text-gray-400 text-sm bg-gray-100 px-2 py-1 rounded-full">0${i}/11/2025</span>
+                                    </div>
+                                    <p class="text-gray-700">Ceci est un commentaire de test numéro ${i}. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+                                </div>
+                            `;
+                        }
+                        commentsList.innerHTML = sampleComments;
+                    }
+                    
+                    commentsList.style.overflowY = 'auto';
+                })
+                .catch(error => {
+                    console.error('Error loading comments:', error);
+                    let sampleComments = '';
+                    for (let i = 1; i <= 15; i++) {
+                        sampleComments += `
+                            <div class="p-3 border border-gray-200 rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow duration-300 mb-3">
+                                <div class="flex items-start justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <img src="/images/profiles/image.png" alt="Profile" class="w-8 h-8 rounded-full object-cover mr-3">
+                                        <div>
+                                            <h4 class="font-bold text-gray-900">Utilisateur ${i}</h4>
+                                        </div>
+                                    </div>
+                                    <span class="text-gray-400 text-sm bg-gray-100 px-2 py-1 rounded-full">0${i}/11/2025</span>
+                                </div>
+                                <p class="text-gray-700">Ceci est un commentaire de test numéro ${i}. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+                            </div>
+                        `;
+                    }
+                    commentsList.innerHTML = sampleComments;
+                    
+                    commentsList.style.overflowY = 'auto';
+                });
+        }
+        
+        loadComments();
+    });
+</script>
+
+<style>
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 12px;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f3f4f6;
+        border-radius: 10px;
+        margin: 4px;
+        box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #3b82f6, #6366f1);
+        border-radius: 10px;
+        border: 2px solid #f3f4f6;
+        min-height: 30px;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(to bottom, #2563eb, #4f46e5);
+    }
+    
+    .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: #3b82f6 #f3f4f6;
+    }
+    
+    .comments-container {
+        height: 384px;
+        overflow-y: auto;
+        padding-right: 8px;
+    }
+    
+    #commentModal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    #commentModal.show {
+        display: flex;
+        opacity: 1;
+    }
+    
+    .modal-content {
+        background-color: white;
+        border-radius: 16px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        width: 100%;
+        max-width: 448px;
+        margin: 0 16px;
+        transform: translateY(20px);
+        transition: transform 0.3s ease;
+    }
+    
+    #commentModal.show .modal-content {
+        transform: translateY(0);
+    }
+    
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px 24px 0 24px;
+        margin-bottom: 16px;
+    }
+    
+    .modal-header h3 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #111827;
+    }
+    
+    .close-button {
+        background: none;
+        border: none;
+        color: #6b7280;
+        cursor: pointer;
+        font-size: 1.5rem;
+        padding: 0;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: background-color 0.2s ease;
+    }
+    
+    .close-button:hover {
+        background-color: #f3f4f6;
+        color: #374151;
+    }
+    
+    .form-group {
+        padding: 0 24px;
+        margin-bottom: 24px;
+    }
+    
+    .form-group label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+    
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        font-size: 1rem;
+        line-height: 1.5;
+        transition: all 0.2s ease;
+        resize: vertical;
+        min-height: 120px;
+    }
+    
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    .form-group textarea::placeholder {
+        color: #9ca3af;
+    }
+    
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        padding: 0 24px 24px 24px;
+    }
+    
+    .btn-cancel {
+        padding: 8px 16px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        background-color: white;
+        color: #374151;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-cancel:hover {
+        background-color: #f9fafb;
+    }
+    
+    .btn-submit {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(to right, #2563eb, #4f46e5);
+        color: white;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    
+    .btn-submit:hover {
+        background: linear-gradient(to right, #1d4ed8, #4338ca);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    
+    .success-message {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background-color: #10b981;
+        color: white;
+        padding: 16px 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        z-index: 10000;
+        font-weight: 500;
+        opacity: 0;
+        transform: translateX(100%);
+    }
+</style>
+
+
+<div class="hero py-16" >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Prêt pour votre prochaine aventure ?</h2>
+            <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">Contactez-nous dès aujourd'hui pour planifier votre voyage parfait</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="@Url.Action("Index", "Offers")" class="btn-primar">
+                    Explorer nos offres
+                </a>
+                <a href="#contact" class="btn-secondary">
+                    Nous contacter
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

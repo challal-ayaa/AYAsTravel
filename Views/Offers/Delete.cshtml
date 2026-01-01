@@ -1,0 +1,58 @@
+@model TravelAgencyApp.Models.TouristOffer
+
+@{
+    ViewData["Title"] = "Supprimer l'offre";
+}
+
+<div class="max-w-7xl mx-auto sm:px-6 lg:px-8 py-8">
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Supprimer l'offre</h3>
+            <p class="mt-1 max-w-2xl text-sm text-gray-500">Êtes-vous sûr de vouloir supprimer définitivement cette offre ?</p>
+        </div>
+        <div class="px-4 py-5 sm:px-6">
+            <dl class="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2">
+                <div class="sm:col-span-1">
+                    <dt class="text-sm font-medium text-gray-500">Titre</dt>
+                    <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Title)</dd>
+                </div>
+                <div class="sm:col-span-1">
+                    <dt class="text-sm font-medium text-gray-500">Destination</dt>
+                    <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Destination)</dd>
+                </div>
+                <div class="sm:col-span-1">
+                    <dt class="text-sm font-medium text-gray-500">Prix</dt>
+                    <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Price) €</dd>
+                </div>
+                <div class="sm:col-span-1">
+                    <dt class="text-sm font-medium text-gray-500">Dates</dt>
+                    <dd class="mt-1 text-sm text-gray-900">
+                        @Model.StartDate.ToString("dd/MM/yyyy") - @Model.EndDate.ToString("dd/MM/yyyy")
+                    </dd>
+                </div>
+                <div class="sm:col-span-2">
+                    <dt class="text-sm font-medium text-gray-500">Description</dt>
+                    <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Description)</dd>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <div class="sm:col-span-2">
+                        <dt class="text-sm font-medium text-gray-500">Image</dt>
+                        <dd class="mt-1 text-sm text-gray-900">
+                            <img src="@Model.Image" alt="@Model.Title" class="h-32 w-auto object-cover rounded-md">
+                        </dd>
+                    </div>
+                }
+            </dl>
+        </div>
+        <div class="px-4 py-3 bg-gray-50 sm:px-6 sm:flex sm:flex-row-reverse">
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="Id" />
+                <input type="submit" value="Supprimer" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm" />
+                <a asp-action="Index" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                    Annuler
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
